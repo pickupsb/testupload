@@ -1,0 +1,74 @@
+plugins {
+    id 'com.android.library'
+    id "com.vanniktech.maven.publish" version "0.34.0"
+    id 'signing'
+
+}
+
+
+android {
+    namespace 'com.example.testupload'
+    compileSdk 33
+
+    defaultConfig {
+        minSdk 24
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        consumerProguardFiles "consumer-rules.pro"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
+
+dependencies {
+
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'com.google.android.material:material:1.12.0'
+    testImplementation 'junit:junit:4.13.2'
+    androidTestImplementation 'androidx.test.ext:junit:1.2.1'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.5.1'
+}
+
+mavenPublishing {
+    coordinates("io.github.pickupsb", "库的名称", "库的版本")
+
+    pom {
+        name = 'a lib'
+        description = 'a lib'
+        //url = 'https://github.com/用户名/仓库名'
+
+        // 开源协议配置，可根据需要修改
+        licenses {
+            license {
+                name = 'The Apache License, Version 2.0'
+                url = 'http://www.apache.org/licenses/LICENSE-2.0.txt'
+            }
+        }
+
+        developers {
+            developer {
+                id = 'test.testapp'
+                name = 'an app'
+                email = 'springemi61@gmail.com'
+            }
+        }
+
+        scm {
+            connection = 'scm:git:github.com/用户名/仓库名.git'
+            developerConnection = 'scm:git:ssh://github.com/用户名/仓库名.git'
+            url = 'https://github.com/用户名/仓库名'
+        }
+    }
+
+    publishToMavenCentral()
+    signAllPublications()
+}
