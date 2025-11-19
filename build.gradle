@@ -1,8 +1,21 @@
 plugins {
     id 'com.android.library'
-    id "com.vanniktech.maven.publish" version "0.34.0"
+    id "com.vanniktech.maven.publish" version "0.27.0"
     id 'signing'
-
+    id 'com.kezong.fat-aar'
+    id 'maven-publish'
+}
+//apply plugin: 'com.kezong.fat-aar'
+afterEvaluate {
+    publishing {
+        publications {
+            // Creates a Maven publication called "release".release(MavenPublication) {
+            // Applies the component for the release build variant.from components.release// You can then customize attributes of the publication as shown below.
+            groupId = 'com.xiaoxing.test12345'
+            artifactId = 'chen123'
+            version = '1.1.0'
+        }
+    }
 }
 
 
@@ -38,37 +51,37 @@ dependencies {
     androidTestImplementation 'androidx.test.espresso:espresso-core:3.5.1'
 }
 
-mavenPublishing {
-    coordinates("io.github.pickupsb", "库的名称", "库的版本")
-
-    pom {
-        name = 'a lib'
-        description = 'a lib'
-        //url = 'https://github.com/用户名/仓库名'
-
-        // 开源协议配置，可根据需要修改
-        licenses {
-            license {
-                name = 'The Apache License, Version 2.0'
-                url = 'http://www.apache.org/licenses/LICENSE-2.0.txt'
-            }
-        }
-
-        developers {
-            developer {
-                id = 'test.testapp'
-                name = 'an app'
-                email = 'springemi61@gmail.com'
-            }
-        }
-
-        scm {
-            connection = 'scm:git:github.com/用户名/仓库名.git'
-            developerConnection = 'scm:git:ssh://github.com/用户名/仓库名.git'
-            url = 'https://github.com/用户名/仓库名'
-        }
-    }
-
-    publishToMavenCentral()
-    signAllPublications()
-}
+//mavenPublishing {
+//    coordinates("io.github.pickupsb", "testlib1", "0.0.1")
+//
+//    pom {
+//        name = 'a lib'
+//        description = 'a lib'
+//       // url = 'https://github.com/pickupsb/testupload'
+//
+//        // 开源协议配置，可根据需要修改
+//        licenses {
+//            license {
+//                name = 'The Apache License, Version 2.0'
+//                url = 'http://www.apache.org/licenses/LICENSE-2.0.txt'
+//            }
+//        }
+//
+//        developers {
+//            developer {
+//                id = 'test.testapp'
+//                name = 'an app'
+//                email = 'springemi61@gmail.com'
+//            }
+//        }
+//
+//        scm {
+//          //  connection = 'scm:git:github.com/pickupsb/testupload.git'
+//          //  developerConnection = 'scm:git:ssh://github.com/pickupsb/testupload.git'
+//         //   url = 'https://github.com/pickupsb/testupload.git'
+//        }
+//    }
+//
+//    publishToMavenCentral()
+//    signAllPublications()
+//}
